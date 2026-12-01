@@ -6,7 +6,7 @@ var EXTENSION_FOTOS = ".jpg";   // tipo de tus fotos de la carpeta imagenes (.jp
 var NUMERO_YAPE = "987 654 321";            // número de Yape/Plin de la tienda
 var CUENTA_BANCO = "BCP 000-00000000-0-00";  // cuenta para transferencias
 var formasPago = ["Yape", "Plin", "Transferencia bancaria", "Efectivo contra entrega"];
-var NUMERO_WHATSAPP = "51999999999";   // cambia por el número de la tienda (código de país + número, sin +)
+var NUMERO_WHATSAPP = "51973601242";   // cambia por el número de la tienda (código de país + número, sin +)
 
 var categorias = ["Cerrojos", "Baño", "Dormitorio", "Manijas pesadas", "Manijas livianas", "Manijas semi pesadas", "Manijas interior", "Manijas dormitorio"];
 var marcas = ["EVERLEO", "EVERTAN", "LOCCO", "SUPERLEO", "SUPRA DELUXE"];
