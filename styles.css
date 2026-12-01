@@ -1,0 +1,149 @@
+/* ===== COLORES Y BASE ===== */
+:root {
+  --amarillo: #f4c400;
+  --oscuro: #1f1f1f;
+  --gris: #667085;
+  --fondo: #f6f7f9;
+  --borde: #e4e7ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "DM Sans", Arial, sans-serif; background: var(--fondo); color: var(--oscuro); }
+button, input, select { font-family: inherit; font-size: 16px; }
+button { cursor: pointer; }
+h1 { margin: 0 0 10px 0; }
+
+/* ===== CABECERA (primero se diseña para CELULAR) ===== */
+.cabecera { background: white; padding: 12px 16px; }
+.marca { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.logo { width: 46px; height: 46px; border-radius: 12px; background: var(--amarillo); font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.marca strong { display: block; }
+.marca span { color: #b8920a; }
+.marca small { color: var(--gris); font-size: 11px; letter-spacing: 2px; }
+.botones { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 10px 0; }
+.texto { background: none; border: none; font-weight: bold; padding: 10px; }
+.carrito { background: var(--oscuro); color: white; border: none; border-radius: 12px; padding: 12px 16px; font-weight: bold; }
+.carrito b { background: var(--amarillo); color: var(--oscuro); border-radius: 20px; padding: 2px 9px; margin-left: 6px; }
+.buscador { display: flex; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; background: var(--fondo); }
+.buscador input { flex: 1; min-width: 0; border: none; background: none; padding: 14px; }
+.buscador button { background: var(--amarillo); border: none; padding: 0 22px; font-weight: bold; }
+
+/* ===== MENÚ DE CATEGORÍAS ===== */
+.menu { background: white; display: flex; overflow-x: auto; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.menu button { background: none; border: none; border-bottom: 3px solid transparent; padding: 14px 16px; white-space: nowrap; color: var(--gris); }
+.menu button.activo { color: #b8920a; font-weight: bold; border-bottom-color: #b8920a; }
+
+/* ===== CONTENIDO ===== */
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.caja { background: white; border: 1px solid var(--borde); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.portada { background: #222; color: white; border-radius: 22px; padding: 30px 22px; }
+.portada h1 { font-size: 34px; line-height: 1.1; }
+.portada p { color: #d0d5dd; }
+.amarillo { background: var(--amarillo); border: none; border-radius: 12px; padding: 14px 20px; font-weight: bold; }
+.gris { background: white; border: 1px solid var(--borde); border-radius: 12px; padding: 13px 18px; }
+.rojo { background: white; color: #b42318; border: 1px solid #f3c6c6; border-radius: 10px; padding: 9px 12px; }
+.chico { color: var(--gris); font-size: 14px; }
+.error { color: #b42318; min-height: 20px; }
+.ancho { width: 100%; }
+
+/* ===== CATÁLOGO ===== */
+.filtros label { display: block; padding: 7px 0; }
+.filtros h3 { margin: 14px 0 4px 0; }
+select { padding: 12px; border: 1px solid var(--borde); border-radius: 10px; background: white; width: 100%; }
+.lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }  /* celular: 2 columnas */
+.producto { background: white; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.foto { position: relative; cursor: pointer; height: 110px; background: #eceff3; font-size: 40px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.producto .datos { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.producto h3 { font-size: 14px; margin: 0; }
+.precio { font-weight: bold; font-size: 18px; margin-top: auto; }
+.agotado { color: #b42318; font-weight: bold; font-size: 13px; }
+.pocos { color: #b54708; font-size: 13px; }
+
+/* ===== CARRITO Y FORMULARIOS ===== */
+.fila { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.total { font-size: 22px; font-weight: bold; border-top: 1px solid var(--borde); margin-top: 8px; padding-top: 12px; }
+.cantidad button { width: 40px; height: 40px; border: 1px solid var(--borde); background: white; border-radius: 8px; }
+.cantidad b { margin: 0 10px; }
+.formulario { max-width: 440px; margin: 0 auto; }
+label { display: block; font-weight: bold; margin: 12px 0 6px 0; font-size: 14px; }
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=tel], textarea { width: 100%; padding: 13px; border: 1px solid var(--borde); border-radius: 10px; }
+
+/* ===== VENTANA DE CONTRASEÑA ===== */
+dialog { border: none; border-radius: 16px; padding: 22px; width: 90%; max-width: 380px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+/* ===== PANEL DEL ADMINISTRADOR ===== */
+.resumen { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+.resumen b { display: block; font-size: 26px; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pestanas button { border: 1px solid var(--borde); background: white; border-radius: 10px; padding: 12px 16px; }
+.pestanas button.activo { background: var(--oscuro); color: white; }
+.tabla { overflow-x: auto; }   /* en celular la tabla se desliza de lado */
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+td input[type=number] { width: 80px; padding: 8px; }
+.etiqueta { background: #fef0c7; color: #93370d; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.etiqueta.listo { background: #d1fadf; color: #05603a; }
+
+#aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--oscuro); color: white; padding: 12px 20px; border-radius: 12px; display: none; z-index: 9; }
+
+/* ===== TABLET (pantallas desde 768px) ===== */
+@media (min-width: 768px) {
+  .cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 14px 24px; }
+  .botones { margin: 0; }
+  .buscador { width: 100%; margin-top: 12px; }
+  .lista { grid-template-columns: repeat(2, 1fr); }
+  .catalogo { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+  .resumen { grid-template-columns: repeat(3, 1fr); }
+  .portada { padding: 50px 40px; }
+  .portada h1 { font-size: 50px; max-width: 520px; }
+  .foto { height: 140px; }
+}
+
+/* ===== LAPTOP Y PC (pantallas desde 1024px) ===== */
+@media (min-width: 1024px) {
+  .cabecera { flex-wrap: nowrap; gap: 24px; padding: 14px 40px; }
+  .buscador { order: 2; flex: 1; width: auto; margin-top: 0; max-width: 520px; }
+  .botones { order: 3; }
+  .menu { padding: 0 40px; }
+  .lista { grid-template-columns: repeat(3, 1fr); }
+  .foto { height: 160px; }
+  .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+
+/* ===== OFERTAS, DETALLE, BUSCADOR DEL PANEL, IMPRESIÓN ===== */
+.oferta { position: absolute; top: 8px; left: 8px; background: #b42318; color: white; font-size: 13px; font-weight: bold; padding: 3px 8px; border-radius: 8px; }
+.tachado { color: var(--gris); font-size: 13px; font-weight: normal; }
+.enlace { cursor: pointer; }
+.grande { font-size: 28px; margin: 8px 0; }
+.detalle .fotoGrande { height: 240px; background: #eceff3; border-radius: 12px; font-size: 80px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 14px; }
+.fotoGrande img { width: 100%; height: 100%; object-fit: cover; }
+.barra { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.barra form { display: flex; gap: 8px; flex: 1; min-width: 220px; }
+.barra input { flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--borde); border-radius: 10px; }
+.franja { margin-bottom: 18px; }
+@media (min-width: 768px) {
+  .detalle { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .detalle .fotoGrande { height: 340px; margin-bottom: 0; }
+}
+@media print {
+  .cabecera, .menu, .pestanas, .noimprimir, button { display: none !important; }
+  body { background: white; }
+}
+
+/* ===== MODO ADMINISTRADOR: se oculta todo menos el panel ===== */
+.modoAdmin .menu, .modoAdmin .buscador, .modoAdmin .carrito,
+.modoAdmin #btnUsuario, .modoAdmin #btnCompras { display: none !important; }
+
+/* ===== FORMA DE PAGO ===== */
+.opcionPago { font-weight: normal; margin: 6px 0; padding: 12px; border: 1px solid var(--borde); border-radius: 10px; cursor: pointer; }
+.opcionPago input { margin-right: 8px; }
+
+/* ===== FOTOS DE PRODUCTOS ===== */
+.vistaFoto { display: block; max-width: 220px; max-height: 220px; margin: 10px 0; border-radius: 10px; }
+.mini { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+.botonFoto { display: inline-block; margin: 6px 0 0 0; padding: 6px 10px; font-size: 13px; font-weight: normal; border: 1px solid var(--borde); border-radius: 8px; background: white; cursor: pointer; white-space: nowrap; }
+
+/* ===== FOTOS DE LA CARPETA imagenes (se ponen encima del icono de llave) ===== */
+.foto img, .fotoGrande img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.fotoGrande { position: relative; }

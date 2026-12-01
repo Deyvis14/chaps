@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Esta línea hace que la página se adapte a celular, tablet y PC -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChapasLEÓN - Seguridad para tu hogar</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA: logo, botones y buscador -->
+  <header class="cabecera">
+    <div class="marca" onclick="verInicio()">
+      <div class="logo">CL</div>
+      <div>
+        <strong>CHAPAS<span>LEÓN</span></strong>
+        <small>SEGURIDAD PARA TU HOGAR</small>
+      </div>
+    </div>
+
+    <div class="botones">
+      <button class="texto" id="btnAdmin" onclick="clicAdmin()">Administrador</button>
+      <button class="texto" id="btnCompras" onclick="verMisCompras()" style="display:none">Mis compras</button>
+      <button class="texto" id="btnUsuario" onclick="clicUsuario()">Ingresar</button>
+      <button class="carrito" onclick="verCarrito()">Carrito <b id="numCarrito">0</b></button>
+    </div>
+
+    <form class="buscador" onsubmit="return buscar()">
+      <input id="textoBuscar" placeholder="Buscar chapas, manijas, modelos...">
+      <button>Buscar</button>
+    </form>
+  </header>
+
+  <!-- MENÚ DE CATEGORÍAS (se llena desde app.js) -->
+  <nav class="menu" id="menu"></nav>
+
+  <!-- AQUÍ SE MUESTRA CADA PANTALLA (se llena desde app.js) -->
+  <main id="contenido"></main>
+
+  <!-- VENTANA PARA LA CONTRASEÑA DEL ADMINISTRADOR -->
+  <dialog id="ventanaAdmin">
+    <form onsubmit="entrarAdmin(); return false;">
+      <h2>Acceso de administrador</h2>
+      <label>Usuario</label>
+      <input type="text" id="usuarioAdmin" autocomplete="off">
+      <label>Contraseña</label>
+      <input type="password" id="claveAdmin">
+      <p class="error" id="errorAdmin"></p>
+      <button type="button" class="gris" onclick="cerrarVentana()">Cancelar</button>
+      <button class="amarillo">Entrar</button>
+    </form>
+  </dialog>
+
+  <!-- VENTANA QUE PREGUNTA CUÁNTAS UNIDADES -->
+  <dialog id="ventanaCantidad">
+    <form onsubmit="confirmarCantidad(); return false;">
+      <h2>¿Cuántos quieres?</h2>
+      <p class="chico" id="nombreCantidad"></p>
+      <p class="cantidad">
+        <button type="button" onclick="cambiarCantidadVentana(-1)">-</button>
+        <input type="number" id="cantidadElegida" min="1" value="1" style="width:90px;text-align:center;margin:0 8px">
+        <button type="button" onclick="cambiarCantidadVentana(1)">+</button>
+      </p>
+      <p class="error" id="errorCantidad"></p>
+      <button type="button" class="gris" onclick="cerrarCantidad()">Cancelar</button>
+      <button class="amarillo">Agregar al carrito</button>
+    </form>
+  </dialog>
+
+  <!-- Mensaje pequeño que aparece abajo -->
+  <div id="aviso"></div>
+
+  <script src="app1.js"></script>
+</body>
+</html>
